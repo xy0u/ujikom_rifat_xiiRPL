@@ -1,0 +1,113 @@
+# .htaccess — Kantin Digital
+RewriteEngine On
+RewriteBase /UJIKOM_RIFAT_DWI_PURNAMA_SOPIAN_XII_RPL/
+
+# ============================================
+# DIRECTORY INDEX
+# ============================================
+DirectoryIndex index.php
+
+# Jika akses langsung /public/ redirect ke index
+RewriteRule ^public/?$ public/index.php [L]
+
+# ============================================
+# ERROR PAGES
+# ============================================
+ErrorDocument 404 /UJIKOM_RIFAT_DWI_PURNAMA_SOPIAN_XII_RPL/public/404.php
+ErrorDocument 403 /UJIKOM_RIFAT_DWI_PURNAMA_SOPIAN_XII_RPL/public/403.php
+
+# ============================================
+# PROTECT SENSITIVE FILES & FOLDERS
+# ============================================
+<Files .htaccess>
+    Order allow,deny
+    Deny from all
+</Files>
+
+<FilesMatch "\.(sql|log|ini|bak|config|yml|lock)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+RewriteRule ^(core|kunci|vendor)/ - [F,L]
+
+# ============================================
+# PRETTY URL REWRITES
+# ============================================
+RewriteRule ^menu/?$     public/index.php  [NE,L]
+RewriteRule ^cart/?$     public/cart/index.php [L]
+RewriteRule ^profile/?$  public/profile.php [L]
+RewriteRule ^orders/?$   public/orders.php [L]
+RewriteRule ^wishlist/?$ public/wishlist.php [L]
+RewriteRule ^about/?$    public/about.php [L]
+RewriteRule ^contact/?$  public/contact.php [L]
+RewriteRule ^faq/?$      public/faq.php [L]
+RewriteRule ^search/?$   public/search.php [L]
+
+# Auth
+RewriteRule ^login/?$    auth/login.php [L]
+RewriteRule ^register/?$ auth/register.php [L]
+RewriteRule ^logout/?$   auth/logout.php [L]
+
+# Admin
+RewriteRule ^admin/?$    admin/dashboard.php [L]
+
+# ============================================
+# CACHE CONTROL
+# ============================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg      "access plus 1 year"
+    ExpiresByType image/png       "access plus 1 year"
+    ExpiresByType image/gif       "access plus 1 year"
+    ExpiresByType image/webp      "access plus 1 year"
+    ExpiresByType image/svg+xml   "access plus 1 year"
+    ExpiresByType text/css        "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType font/woff2      "access plus 1 year"
+</IfModule>
+
+# ============================================
+# COMPRESSION
+# ============================================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript
+    AddOutputFilterByType DEFLATE application/javascript application/json
+</IfModule>
+
+# ============================================
+# SECURITY HEADERS
+# ============================================
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# ============================================
+# PHP SETTINGS
+# ============================================
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value session.gc_maxlifetime 86400
+    php_value session.cookie_lifetime 0
+    php_value session.cookie_httponly 1
+    php_value date.timezone Asia/Jakarta
+</IfModule>
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value session.gc_maxlifetime 86400
+    php_value session.cookie_lifetime 0
+    php_value session.cookie_httponly 1
+    php_value date.timezone Asia/Jakarta
+</IfModule>
+
+# ============================================
+# DIRECTORY LISTING — OFF
+# ============================================
+Options -Indexes
